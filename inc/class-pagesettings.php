@@ -182,11 +182,6 @@ class PageSettings {
 				'group' => 'advanced',
 				'label' => __( 'Extra body classes', 'hi-wpessential' ),
 			),
-			'customCss'     => array(
-				'type'  => 'code',
-				'group' => 'advanced',
-				'label' => __( 'Custom CSS for this page ("selector" = this page)', 'hi-wpessential' ),
-			),
 		);
 	}
 
@@ -278,9 +273,6 @@ class PageSettings {
 				case 'select':
 					$out[ $key ] = array_key_exists( (string) $v, $f['options'] ) ? (string) $v : '';
 					break;
-				case 'code':
-					$out[ $key ] = self::clean_css( (string) $v );
-					break;
 				case 'length':
 				case 'color':
 					$out[ $key ] = preg_replace( '/[^a-z0-9#%.,()\/ \-]/i', '', (string) $v );
@@ -290,16 +282,6 @@ class PageSettings {
 			}
 		}
 		return $out;
-	}
-
-	/**
-	 * Custom CSS without markup or remote imports.
-	 *
-	 * @param string $css CSS.
-	 * @return string
-	 */
-	private static function clean_css( $css ) {
-		return trim( str_ireplace( array( '</', '<', '@import', 'expression(', 'javascript:' ), '', wp_strip_all_tags( $css ) ) );
 	}
 
 	/**
@@ -355,7 +337,6 @@ class PageSettings {
 						'select' => \Elementor\Controls_Manager::SELECT,
 						'color'  => \Elementor\Controls_Manager::COLOR,
 						'image'  => \Elementor\Controls_Manager::MEDIA,
-						'code'   => \Elementor\Controls_Manager::CODE,
 						'length' => \Elementor\Controls_Manager::TEXT,
 					)[ $f['type'] ] ?? \Elementor\Controls_Manager::TEXT,
 				);
@@ -364,9 +345,6 @@ class PageSettings {
 				}
 				if ( 'length' === $f['type'] ) {
 					$args['placeholder'] = '80px, 5rem, 10vh…';
-				}
-				if ( 'code' === $f['type'] ) {
-					$args['language'] = 'css';
 				}
 				if ( ! empty( $f['show'] ) ) {
 					$args['condition'] = array( 'wpe_' . $f['show'][0] => $f['show'][1] );
@@ -554,11 +532,6 @@ class PageSettings {
 		}
 		if ( ! empty( $s['darkBgColor'] ) ) {
 			$rules[] = ':root[data-wpe-scheme="dark"] ' . $body . '{background-color:' . $color( $s['darkBgColor'] ) . '}';
-		}
-		$custom = trim( (string) ( $s['customCss'] ?? '' ) );
-		if ( '' !== $custom ) {
-			$custom  = preg_replace( '/\bselector\b/', $body, self::clean_css( $custom ) );
-			$rules[] = false === strpos( $custom, '{' ) ? $body . '{' . $custom . '}' : $custom;
 		}
 		return implode( "\n", $rules );
 	}
