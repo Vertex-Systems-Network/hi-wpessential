@@ -27,15 +27,6 @@ function wpessential_theme_supports() {
 }
 
 /**
- * Where the demo manifest lives. See docs/demo-manifest.schema.json.
- *
- * @return string
- */
-function wpessential_demo_manifest_url() {
-	return apply_filters( 'wpessential_demos_manifest_url', 'https://wpessential.org/wp-json/wpessential-server/v1/demos' );
-}
-
-/**
  * Recommend the Core plugin. Suggestion only — no automatic install.
  */
 /**
@@ -80,7 +71,6 @@ add_action(
 		$dismiss  = wp_nonce_url( add_query_arg( 'wpessential-dismiss', '1' ), 'wpessential-dismiss' );
 		$features = array(
 			__( 'Elements for Gutenberg and Elementor', 'hi-wpessential' ),
-			__( 'One-click demo sites', 'hi-wpessential' ),
 			__( 'SEO, language switcher and custom code', 'hi-wpessential' ),
 		);
 		?>
@@ -150,25 +140,5 @@ add_action(
 			wp_safe_redirect( remove_query_arg( array( 'wpessential-dismiss', '_wpnonce' ) ) );
 			exit;
 		}
-	}
-);
-
-/**
- * Demo the WPEssential plugin imports when this theme is activated on a site without one.
- */
-add_filter(
-	'wpessential_core_default_demo',
-	static function () {
-		return 'base';
-	}
-);
-
-/**
- * Blog hero texts a demo may set on import (patterns/blog-hero.php).
- */
-add_filter(
-	'wpessential_core_import_options',
-	static function ( $options ) {
-		return array_merge( (array) $options, array( 'wpessential_blog_over', 'wpessential_blog_title', 'wpessential_blog_lead', 'wpessential_404_title', 'wpessential_404_lead', 'wpessential_404_links', 'wpessential_team', 'wpessential_hero_stats', 'wpessential_testimonials' ) );
 	}
 );
