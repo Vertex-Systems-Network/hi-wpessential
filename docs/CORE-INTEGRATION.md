@@ -6,10 +6,11 @@ into the WPEssential plugins on 2026-11-15:
 - **WPEssential (Free)** — kit engine and basic elements, one-click demo importer, licence and account.
 - **WPEssential Pro** — the advanced kit elements.
 
-The theme keeps design only (templates, parts, patterns, styles, `theme.json`, Site Settings in the
-Customizer, page settings) and exposes what the plugin reads in `inc/core-bridge.php`. It registers its
-offline Base demo (`bundled-demos/base`) with the plugin's importer through the
-`wpessential_core_demo_dirs` filter, and shows an admin notice recommending the plugin when it is missing.
+The theme keeps design features (templates, parts, patterns, styles, `theme.json`, Site Settings in the
+Customizer and page settings) and exposes builder compatibility through `inc/core-bridge.php`. Demo
+and starter-site import, including manifests and demo payloads, is provided by the companion plugin;
+the theme does not register demo directories or importer hooks. The theme may show an admin notice
+recommending the optional plugin when it is missing.
 
 Since then:
 - **2026-11-26 (ADR-0239):** the Site Kit moved from Pro to **WPEssential Free** as **Site Tools Kit**. It is the single place for global defaults: colours, fonts, units, breakpoints and custom code. The theme's Customizer Site Settings are planned to use the same option keys (plugin plan, WP8).
