@@ -29,7 +29,7 @@ jobs:
         if: matrix.php == '8.3'
         run: vendor/bin/phpcs --standard=phpcs.xml.dist
       - name: JSON files are valid
-        run: for f in theme.json styles/*.json bundled-demos/*/demo.json bundled-demos/*/*/content.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+        run: for f in theme.json styles/*.json demos/*/demo.json demos/*/*/content.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
       - name: JavaScript syntax
         run: for f in assets/js/*.js; do node --check "$f" || exit 1; done
       - name: CSS class prefix guard (wpe-)
