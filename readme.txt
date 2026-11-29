@@ -28,7 +28,7 @@ Every layout is available for Gutenberg (core blocks) and styled for Elementor (
 * RTL support and a wpml-config.xml for WPML and Polylang.
 
 = Optional: the WPEssential plugin =
-The free WPEssential plugin (on WordPress.org) adds elements for Gutenberg and Elementor, one-click demos, SEO fallbacks, a language switcher and a custom code manager. The theme works fully without it.
+The free WPEssential plugin (on WordPress.org) adds elements for Gutenberg and Elementor, SEO fallbacks, a language switcher and a custom code manager. Demo import, when used, is provided by the companion plugin; it is not part of the theme. The theme works fully without it.
 
 == Installation ==
 1. In your admin, go to Appearance > Themes > Add New, search for Hi WPEssential and click Install, then Activate.
@@ -40,7 +40,7 @@ Hi WPEssential, (C) 2026 WPEssential Team. Distributed under the terms of the GN
 == Frequently Asked Questions ==
 
 = Do I need the WPEssential plugin? =
-No. The theme works on its own. The free WPEssential plugin adds its elements, one-click demo import and other site tools.
+No. The theme works on its own. The free WPEssential plugin adds its elements and other site tools. Demo import is provided by the companion plugin.
 
 = Which screen sizes are supported? =
 The layout steps at 1920, 1440, 1280, 1024, 768, 560, 480, 360 and 320 pixels. Each step sets the page gutter, section spacing, container width and heading sizes. From 1024 down the header switches to a compact bar with an off-canvas menu.
