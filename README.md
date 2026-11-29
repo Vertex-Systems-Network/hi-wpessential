@@ -2,9 +2,9 @@
 
 **A fast, multi-niche WordPress block theme, native for both Gutenberg and Elementor.**
 
-Pick a demo, import it in one click with your favourite builder, and get a complete,
-production-ready site: real pages, real content, real images, a working shop, light and dark
-schemes, hover effects and SEO, all set up for you.
+Pair the theme with the optional WPEssential plugin to import a demo with your favourite builder.
+The theme provides the design system, templates, patterns and styles; the companion plugin handles
+site import and setup.
 
 [Website](https://wpessential.org) · [Demos](https://wpessential.org/demos/) · [Download](../../releases/latest)
 
