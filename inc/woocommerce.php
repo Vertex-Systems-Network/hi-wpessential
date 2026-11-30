@@ -565,14 +565,26 @@ function wpessential_woo_demo_detail() {
 		<p class="wpe-demo__badges"><span class="<?php echo $free ? 'is-free' : 'is-pro'; ?>"><?php echo $free ? esc_html__( 'Free', 'hi-wpessential' ) : esc_html__( 'Pro', 'hi-wpessential' ); ?></span><?php echo $badge ? '<span class="is-new">' . esc_html( $badge ) . '</span>' : ''; ?></p>
 		<p class="wpe-demo__tools"><button type="button" class="wpe-demo__icon" aria-pressed="false" aria-label="<?php esc_attr_e( 'Save to favourites', 'hi-wpessential' ); ?>" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')==='true'?'false':'true')">♡</button><button type="button" class="wpe-demo__icon" aria-label="<?php esc_attr_e( 'Share', 'hi-wpessential' ); ?>" onclick="navigator.share?navigator.share({url:location.href}):navigator.clipboard&&navigator.clipboard.writeText(location.href)">↗</button></p>
 		<h1 class="wpe-demo__title"><?php echo esc_html( preg_replace( '/\s+demo$/i', '', $product->get_name() ) ); ?></h1>
-		<p class="wpe-demo__meta"><?php echo $rating ? '<span class="wpe-demo__stars" aria-hidden="true">★★★★★</span> ' . esc_html( $rating ) . '  ·  ' : ''; ?><?php
+		<p class="wpe-demo__meta"><?php
+			$meta_items  = array();
 			$pages_count = $pages_n ? $pages_n : count( $gallery );
-			$pages_label = $pages_count ? sprintf(
-				/* translators: %d: pages. */
-				_n( '%d page', '%d pages', $pages_count, 'hi-wpessential' ),
-				$pages_count
-			) : '';
-			echo esc_html( implode( '  ·  ', array_filter( array( $niche ? $niche : $cats, $pages_label, sprintf( /* translators: %s: date. */ __( 'Updated %s', 'hi-wpessential' ), $updated ? $updated->date_i18n( 'M Y' ) : '' ) ) ) ) );
+			if ( $rating ) {
+				$meta_items[] = '<span class="wpe-demo__stars" aria-hidden="true">★★★★★</span> ' . esc_html( $rating );
+			}
+			$meta_items[] = $niche ? $niche : $cats;
+			if ( $pages_count ) {
+				$meta_items[] = sprintf(
+					/* translators: %d: pages. */
+					_n( '%d page', '%d pages', $pages_count, 'hi-wpessential' ),
+					$pages_count
+				);
+			}
+			$meta_items[] = sprintf(
+				/* translators: %s: date. */
+				__( 'Updated %s', 'hi-wpessential' ),
+				$updated ? $updated->date_i18n( 'M Y' ) : ''
+			);
+			echo esc_html( implode( '  ·  ', array_filter( $meta_items ) ) );
 		?></p>
 		<div class="wpe-demo__grid">
 			<div class="wpe-demo__main">
