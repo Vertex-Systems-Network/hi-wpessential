@@ -554,8 +554,8 @@ function wpessential_woo_demo_detail() {
 		array( 'E', 'Elementor', __( 'Elementor version', 'hi-wpessential' ) ),
 		array( 'C', 'WPEssential Core', __( 'Included', 'hi-wpessential' ) ),
 	);
-	$demo_meta = $rating ? '<span class="wpe-demo__stars" aria-hidden="true">★★★★★</span> ' . esc_html( $rating ) . '  ·  ' : '';
-	$demo_meta .= esc_html( $niche ? $niche : $cats ) . '  ·  ';
+	$demo_meta   = $rating ? '<span class="wpe-demo__stars" aria-hidden="true">★★★★★</span> ' . esc_html( $rating ) . '  ·  ' : '';
+	$demo_meta  .= esc_html( $niche ? $niche : $cats ) . '  ·  ';
 	$pages_count = $pages_n ? $pages_n : count( $gallery );
 	if ( $pages_count ) {
 		$demo_meta .= esc_html(
