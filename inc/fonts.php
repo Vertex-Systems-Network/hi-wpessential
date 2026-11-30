@@ -168,4 +168,96 @@ add_action(
 			wp_enqueue_style( 'wpessential-google-fonts', $url, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL.
 		}
 	}
+);/**
+ * A theme.json font family entry for a Google family.
+ *
+ * @param string $slug   Slug.
+ * @param string $family Family.
+ * @return array
+ */
+function wpessential_google_family_entry( $slug, $family ) {
+	return array(
+		'slug'       => $slug,
+		'name'       => $family,
+		'fontFamily' => wpessential_google_stack( $family ),
+	);
+}
+
+/**
+ * Google families loaded only when the site owner selects CDN delivery.
+ *
+ * @return string[]
+ */
+function wpessential_google_remote() {
+	return 'google' === ( wpessential_site_values()['fonts_delivery'] ?? '' ) ? wpessential_google_families() : array();
+}
+
+// Front end: Google Fonts are requested from the provider only in the explicitly selected CDN mode.
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$url = wpessential_google_url( wpessential_google_remote() );
+		if ( $url ) {
+			wp_enqueue_style( 'wpessential-google-fonts', $url, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL.
+		}
+	}
+);
+/**
+ * A theme.json font family entry for a Google family.
+ *
+ * @param string $slug   Slug.
+ * @param string $family Family.
+ * @return array
+ */
+function wpessential_google_family_entry( $slug, $family ) {
+	$entry = array(
+		'slug'       => $slug,
+		'name'       => $family,
+		'fontFamily' => wpessential_google_stack( $family ),
+	);
+	if ( wpessential_fonts_local() ) {
+		$saved = (array) get_option( 'wpessential_fonts_local', array() );
+		if ( ! empty( $saved[ $family ] ) ) {
+			$entry['fontFace'] = $saved[ $family ];
+		}
+	}
+	return $entry;
+}
+
+// Download the chosen fonts after the Site Settings are saved.
+add_action(
+	'customize_save_after',
+	static function () {
+		if ( ! wpessential_fonts_local() ) {
+			return;
+		}
+		foreach ( wpessential_google_families() as $family ) {
+			wpessential_font_download( $family );
+		}
+		if ( function_exists( 'wp_clean_theme_json_cache' ) ) {
+			wp_clean_theme_json_cache();
+		}
+	},
+	5
+);
+
+/**
+ * Google families that still need Google's CDN (CDN mode, or the download failed).
+ *
+ * @return string[]
+ */
+function wpessential_google_remote() {
+	$saved = wpessential_fonts_local() ? (array) get_option( 'wpessential_fonts_local', array() ) : array();
+	return array_values( array_filter( wpessential_google_families(), static fn( $f ) => empty( $saved[ $f ] ) ) );
+}
+
+// Google Fonts are requested from the provider only in the explicitly selected CDN mode.
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$url = wpessential_google_url( wpessential_google_remote() );
+		if ( $url ) {
+			wp_enqueue_style( 'wpessential-google-fonts', $url, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL.
+		}
+	}
 );
