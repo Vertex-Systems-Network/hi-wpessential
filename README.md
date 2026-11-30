@@ -6,7 +6,7 @@ Pair the theme with the optional WPEssential plugin to import a demo with your f
 The theme provides the design system, templates, patterns and styles; the companion plugin handles
 site import and setup.
 
-[Website](https://wpessential.org) · [Demos](https://wpessential.org/demos/) · [Download](../../releases/latest)
+[Website](https://wpessential.org) · [Demos](https://wpessential.org/demos/) · [Documentation](https://github.com/Vertex-Systems-Network/hi-wpessential/wiki) · [Download](../../releases/latest)
 
 ![Hi WPEssential](screenshot.png)
 
