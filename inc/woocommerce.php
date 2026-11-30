@@ -520,46 +520,46 @@ add_filter( 'render_block', 'wpessential_woo_kit_template', 10, 2 );
  * @return string
  */
 function wpessential_woo_demo_detail() {
-	$product     = wc_get_product( get_the_ID() );
+	$product = wc_get_product( get_the_ID() );
 	if ( ! $product ) {
 		return '';
 	}
-	$gallery     = $product->get_gallery_image_ids();
-	$shot        = $gallery ? (int) $gallery[0] : (int) $product->get_image_id();
-	$cats        = wp_strip_all_tags( wc_get_product_category_list( $product->get_id(), ' · ' ) );
-	$live        = (string) $product->get_meta( 'wpe_live_url' );
-	$free        = 0.0 === (float) $product->get_price();
-	$pages       = array_slice( $gallery, 1, 6 );
-	$pricing     = get_page_by_path( 'pricing' );
-	$log         = get_page_by_path( 'changelog' );
-	$plans       = $pricing ? (string) get_permalink( $pricing ) : '';
-	$updated     = $product->get_date_modified();
-	$host        = $live ? (string) wp_parse_url( $live, PHP_URL_HOST ) . (string) wp_parse_url( $live, PHP_URL_PATH ) : '';
-	$badge       = (string) $product->get_meta( 'wpe_badge' );
-	$rating      = (string) $product->get_meta( '_wpe_rating_line' );
-	$reviews     = (int) $product->get_meta( 'wpe_reviews' );
-	$pages_n     = (int) $product->get_meta( 'wpe_pages' );
-	$niche       = (string) $product->get_meta( '_wpe_niche_label' );
-	$scope       = (string) $product->get_meta( 'wpe_includes_line' );
-	$checks      = array(
+	$gallery    = $product->get_gallery_image_ids();
+	$shot       = $gallery ? (int) $gallery[0] : (int) $product->get_image_id();
+	$cats       = wp_strip_all_tags( wc_get_product_category_list( $product->get_id(), ' · ' ) );
+	$live       = (string) $product->get_meta( 'wpe_live_url' );
+	$free       = 0.0 === (float) $product->get_price();
+	$pages      = array_slice( $gallery, 1, 6 );
+	$pricing    = get_page_by_path( 'pricing' );
+	$log        = get_page_by_path( 'changelog' );
+	$plans      = $pricing ? (string) get_permalink( $pricing ) : '';
+	$updated    = $product->get_date_modified();
+	$host       = $live ? (string) wp_parse_url( $live, PHP_URL_HOST ) . (string) wp_parse_url( $live, PHP_URL_PATH ) : '';
+	$badge      = (string) $product->get_meta( 'wpe_badge' );
+	$rating     = (string) $product->get_meta( '_wpe_rating_line' );
+	$reviews    = (int) $product->get_meta( 'wpe_reviews' );
+	$pages_n    = (int) $product->get_meta( 'wpe_pages' );
+	$niche      = (string) $product->get_meta( '_wpe_niche_label' );
+	$scope      = (string) $product->get_meta( 'wpe_includes_line' );
+	$checks     = array(
 		__( 'Gutenberg and Elementor versions', 'hi-wpessential' ),
 		$scope,
 		__( 'Real photography, hovers and dark mode', 'hi-wpessential' ),
 		__( 'One-click import with undo', 'hi-wpessential' ),
 		__( '1 year of updates and support', 'hi-wpessential' ),
 	);
-	$checks      = array_filter( $checks );
-	$plugins     = array(
+	$checks     = array_filter( $checks );
+	$plugins    = array(
 		array( 'W', 'WooCommerce', __( 'Required', 'hi-wpessential' ) ),
 		array( 'E', 'Elementor', __( 'Elementor version', 'hi-wpessential' ) ),
 		array( 'C', 'WPEssential Core', __( 'Included', 'hi-wpessential' ) ),
 	);
-	$demo_meta   = $rating ? '<span class="wpe-demo__stars" aria-hidden="true">★★★★★</span> ' . esc_html( $rating ) . '  ·  ' : '';
-	$demo_meta  .= esc_html( $niche ? $niche : $cats ) . '  ·  ';
+	$demo_meta  = $rating ? '<span class="wpe-demo__stars" aria-hidden="true">★★★★★</span> ' . esc_html( $rating ) . '  ·  ' : '';
+	$demo_meta .= esc_html( $niche ? $niche : $cats ) . '  ·  ';
 
 	$pages_count = $pages_n ? $pages_n : count( $gallery );
 	if ( $pages_count ) {
-		$demo_meta  .= esc_html(
+		$demo_meta .= esc_html(
 			sprintf(
 				/* translators: %d: pages. */
 				_n( '%d page', '%d pages', $pages_count, 'hi-wpessential' ),
@@ -567,7 +567,7 @@ function wpessential_woo_demo_detail() {
 			) . '  ·  '
 		);
 	}
-	$demo_meta  .= esc_html(
+	$demo_meta .= esc_html(
 		sprintf(
 			/* translators: %s: date. */
 			__( 'Updated %s', 'hi-wpessential' ),
