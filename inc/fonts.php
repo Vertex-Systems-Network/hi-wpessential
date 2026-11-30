@@ -118,29 +118,6 @@ function wpessential_fonts_local() {
  * @return array
  */
 function wpessential_google_family_entry( $slug, $family ) {
-	return array(
-		'slug'       => $slug,
-		'name'       => $family,
-		'fontFamily' => wpessential_google_stack( $family ),
-	);
-}
-
-/**
- * Google families loaded from Google's CDN when the site owner selects CDN delivery.
- *
- * @return string[]
- */
-function wpessential_google_remote() {
-	return 'google' === ( wpessential_site_values()['fonts_delivery'] ?? '' ) ? wpessential_google_families() : array();
-}
-/**
- * A theme.json font family entry for a Google family.
- *
- * @param string $slug   Slug.
- * @param string $family Family.
- * @return array
- */
-function wpessential_google_family_entry( $slug, $family ) {
 	$entry = array(
 		'slug'       => $slug,
 		'name'       => $family,
