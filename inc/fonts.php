@@ -111,87 +111,28 @@ function wpessential_fonts_local() {
 }
 
 /**
- * Download a Google family to uploads/wpessential-fonts and return its theme.json fontFace list.
- * Only the latin and latin-ext files are kept (what most sites need); the result is cached.
+ * A theme.json font family entry for a Google family.
  *
+ * @param string $slug   Slug.
  * @param string $family Family.
  * @return array
  */
-function wpessential_font_download( $family ) {
-	$saved = (array) get_option( 'wpessential_fonts_local', array() );
-	if ( isset( $saved[ $family ] ) ) {
-		return $saved[ $family ];
-	}
-	$url = wpessential_google_url( array( $family ) );
-	if ( ! $url ) {
-		return array();
-	}
-	// A modern browser user agent makes Google return woff2.
-	$res = wp_remote_get(
-		$url,
-		array(
-			'timeout'    => 20,
-			'user-agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
-		)
+function wpessential_google_family_entry( $slug, $family ) {
+	return array(
+		'slug'       => $slug,
+		'name'       => $family,
+		'fontFamily' => wpessential_google_stack( $family ),
 	);
-	if ( is_wp_error( $res ) || 200 !== wp_remote_retrieve_response_code( $res ) ) {
-		return array();
-	}
-	$css     = (string) wp_remote_retrieve_body( $res );
-	$uploads = wp_upload_dir();
-	$slug    = sanitize_title( $family );
-	$dir     = trailingslashit( $uploads['basedir'] ) . 'wpessential-fonts/' . $slug;
-	$base    = trailingslashit( $uploads['baseurl'] ) . 'wpessential-fonts/' . $slug;
-	// Font files are written with the WordPress filesystem API (no direct file writes).
-	global $wp_filesystem;
-	if ( ! function_exists( 'WP_Filesystem' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-	}
-	if ( ! WP_Filesystem() || ! $wp_filesystem ) {
-		return array();
-	}
-	$fs = $wp_filesystem;
-	if ( ! wp_mkdir_p( $dir ) ) {
-		return array();
-	}
-	$faces = array();
-	if ( preg_match_all( '#/\*\s*([a-z-]+)\s*\*/\s*@font-face\s*\{([^}]+)\}#i', $css, $blocks, PREG_SET_ORDER ) ) {
-		foreach ( $blocks as $b ) {
-			if ( ! in_array( $b[1], array( 'latin', 'latin-ext' ), true ) ) {
-				continue;
-			}
-			preg_match( '/font-style:\s*([a-z]+)/', $b[2], $style );
-			preg_match( '/font-weight:\s*([0-9 ]+)/', $b[2], $weight );
-			preg_match( '/src:\s*url\(([^)]+)\)/', $b[2], $src );
-			preg_match( '/unicode-range:\s*([^;]+)/', $b[2], $range );
-			if ( empty( $src[1] ) || 0 !== strpos( $src[1], 'https://fonts.gstatic.com/' ) ) {
-				continue;
-			}
-			$file = sanitize_file_name( $slug . '-' . ( $style[1] ?? 'normal' ) . '-' . str_replace( ' ', '-', trim( $weight[1] ?? '400' ) ) . '-' . $b[1] . '.woff2' );
-			if ( ! file_exists( $dir . '/' . $file ) ) {
-				$font = wp_remote_get( $src[1], array( 'timeout' => 20 ) );
-				if ( is_wp_error( $font ) || 200 !== wp_remote_retrieve_response_code( $font ) ) {
-					continue;
-				}
-				$fs->put_contents( $dir . '/' . $file, wp_remote_retrieve_body( $font ), FS_CHMOD_FILE );
-			}
-			$faces[] = array(
-				'fontFamily'   => $family,
-				'fontStyle'    => $style[1] ?? 'normal',
-				'fontWeight'   => trim( $weight[1] ?? '400' ),
-				'fontDisplay'  => 'swap',
-				'src'          => array( $base . '/' . $file ),
-				'unicodeRange' => trim( $range[1] ?? '' ),
-			);
-		}
-	}
-	if ( $faces ) {
-		$saved[ $family ] = $faces;
-		update_option( 'wpessential_fonts_local', $saved, false );
-	}
-	return $faces;
 }
 
+/**
+ * Google families loaded from Google's CDN when the site owner selects CDN delivery.
+ *
+ * @return string[]
+ */
+function wpessential_google_remote() {
+	return 'google' === ( wpessential_site_values()['fonts_delivery'] ?? '' ) ? wpessential_google_families() : array();
+}
 /**
  * A theme.json font family entry for a Google family.
  *
@@ -241,16 +182,13 @@ function wpessential_google_remote() {
 	return array_values( array_filter( wpessential_google_families(), static fn( $f ) => empty( $saved[ $f ] ) ) );
 }
 
-// Front end and block editor: link Google's CSS only for fonts that are not on the site.
-foreach ( array( 'wp_enqueue_scripts', 'enqueue_block_assets' ) as $wpessential_hook ) {
-	add_action(
-		$wpessential_hook,
-		static function () {
-			$url = wpessential_google_url( wpessential_google_remote() );
-			if ( $url ) {
-				wp_enqueue_style( 'wpessential-google-fonts', $url, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL.
-			}
+// Google Fonts are requested from the provider only in the explicitly selected CDN mode.
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$url = wpessential_google_url( wpessential_google_remote() );
+		if ( $url ) {
+			wp_enqueue_style( 'wpessential-google-fonts', $url, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL.
 		}
-	);
-}
-unset( $wpessential_hook );
+	}
+);
