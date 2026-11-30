@@ -617,30 +617,7 @@ function wpessential_woo_demo_detail() {
 				</ul>
 			</aside>
 		</div>
-		<?php
-		$others = wc_get_products(
-			array(
-				'category' => array( 'demos' ),
-				'exclude'  => array( $product->get_id() ),
-				'limit'    => 3,
-				'orderby'  => 'menu_order',
-				'order'    => 'ASC',
-			)
-		);
-		if ( $others ) :
-			?>
-			<section class="wpe-demo__related">
-				<h2><?php esc_html_e( 'You might also like', 'hi-wpessential' ); ?></h2>
-				<?php
-				echo wpessential_demo_cards( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the function.
-					array(
-						'limit'   => 3,
-						'exclude' => $product->get_id(),
-					)
-				);
-				?>
-			</section>
-		<?php endif; ?>
+
 	</div>
 	<?php
 	return (string) ob_get_clean();
