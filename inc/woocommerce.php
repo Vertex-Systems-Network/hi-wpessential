@@ -554,6 +554,25 @@ function wpessential_woo_demo_detail() {
 		array( 'E', 'Elementor', __( 'Elementor version', 'hi-wpessential' ) ),
 		array( 'C', 'WPEssential Core', __( 'Included', 'hi-wpessential' ) ),
 	);
+	$meta_items = array();
+	if ( $rating ) {
+		$meta_items[] = '<span class="wpe-demo__stars" aria-hidden="true">★★★★★</span> ' . esc_html( $rating );
+	}
+	$meta_items[]  = $niche ? $niche : $cats;
+	$pages_count   = $pages_n ? $pages_n : count( $gallery );
+	if ( $pages_count ) {
+		$meta_items[] = sprintf(
+			/* translators: %d: pages. */
+			_n( '%d page', '%d pages', $pages_count, 'hi-wpessential' ),
+			$pages_count
+		);
+	}
+	$meta_items[] = sprintf(
+		/* translators: %s: date. */
+		__( 'Updated %s', 'hi-wpessential' ),
+		$updated ? $updated->date_i18n( 'M Y' ) : ''
+	);
+	$demo_meta = implode( '  ·  ', array_filter( $meta_items ) );
 	ob_start();
 	?>
 	<div class="wpe-demo">
@@ -565,27 +584,7 @@ function wpessential_woo_demo_detail() {
 		<p class="wpe-demo__badges"><span class="<?php echo $free ? 'is-free' : 'is-pro'; ?>"><?php echo $free ? esc_html__( 'Free', 'hi-wpessential' ) : esc_html__( 'Pro', 'hi-wpessential' ); ?></span><?php echo $badge ? '<span class="is-new">' . esc_html( $badge ) . '</span>' : ''; ?></p>
 		<p class="wpe-demo__tools"><button type="button" class="wpe-demo__icon" aria-pressed="false" aria-label="<?php esc_attr_e( 'Save to favourites', 'hi-wpessential' ); ?>" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')==='true'?'false':'true')">♡</button><button type="button" class="wpe-demo__icon" aria-label="<?php esc_attr_e( 'Share', 'hi-wpessential' ); ?>" onclick="navigator.share?navigator.share({url:location.href}):navigator.clipboard&&navigator.clipboard.writeText(location.href)">↗</button></p>
 		<h1 class="wpe-demo__title"><?php echo esc_html( preg_replace( '/\s+demo$/i', '', $product->get_name() ) ); ?></h1>
-		<p class="wpe-demo__meta"><?php
-			$meta_items  = array();
-			$pages_count = $pages_n ? $pages_n : count( $gallery );
-			if ( $rating ) {
-				$meta_items[] = '<span class="wpe-demo__stars" aria-hidden="true">★★★★★</span> ' . esc_html( $rating );
-			}
-			$meta_items[] = $niche ? $niche : $cats;
-			if ( $pages_count ) {
-				$meta_items[] = sprintf(
-					/* translators: %d: pages. */
-					_n( '%d page', '%d pages', $pages_count, 'hi-wpessential' ),
-					$pages_count
-				);
-			}
-			$meta_items[] = sprintf(
-				/* translators: %s: date. */
-				__( 'Updated %s', 'hi-wpessential' ),
-				$updated ? $updated->date_i18n( 'M Y' ) : ''
-			);
-			echo esc_html( implode( '  ·  ', array_filter( $meta_items ) ) );
-		?></p>
+		<p class="wpe-demo__meta"><?php echo wp_kses_post( $demo_meta ); ?></p>
 		<div class="wpe-demo__grid">
 			<div class="wpe-demo__main">
 				<div class="wpe-demo__preview">
