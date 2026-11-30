@@ -12,6 +12,8 @@ Lightweight multi-niche block theme, native for Gutenberg and Elementor.
 == Description ==
 Hi WPEssential is a fast, multi-niche block theme that is native for both Gutenberg and Elementor. It brings a theme.json design system with a style variation per niche, light and dark schemes, hover effects, scroll animations and full-page patterns.
 
+Theme documentation: https://github.com/Vertex-Systems-Network/hi-wpessential/wiki
+
 = Two builders, one design =
 Every layout is available for Gutenberg (core blocks) and styled for Elementor (native widgets and Kit globals). Choose your builder; the look stays the same.
 
@@ -68,7 +70,7 @@ The theme ships translated into 20 languages. Translations from translate.wordpr
 * Plus Jakarta Sans, (C) 2020 Tokotype, SIL Open Font License 1.1, https://github.com/tokotype/PlusJakartaSans
 * Cormorant Garamond, (C) Christian Thalmann, SIL Open Font License 1.1, https://github.com/CatharsisFonts/Cormorant
 * Manrope, (C) Mikhail Sharanda, SIL Open Font License 1.1, https://github.com/sharanda/manrope
-* Space Grotesk, (C) Florian Karsten, SIL Open Font License 1.1, https://github.com/floriankarsten/space-grotesk
+* Space Grotesk, (C) Florian Karsten, SIL Open Font License 1.1, https://github.com/florian-karsten/space-grotesk
 * DM Sans, (C) Colophon Foundry / Google, SIL Open Font License 1.1, https://github.com/googlefonts/dm-fonts
 * Bricolage Grotesque, (C) 2022 The Bricolage Grotesque Project Authors, SIL Open Font License 1.1, https://github.com/ateliertriay/bricolage
 * Pickr 1.9.1 (colour picker in Site Settings), (C) 2018-2021 Simon Reinisch, MIT License, https://github.com/Simonwep/pickr (source in assets/vendor/pickr/src)
