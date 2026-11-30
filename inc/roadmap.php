@@ -35,4 +35,3 @@ function wpessential_post_byline( $name ) {
 	return '' !== $byline ? $byline : $name;
 }
 add_filter( 'get_the_author_display_name', 'wpessential_post_byline' );
-
