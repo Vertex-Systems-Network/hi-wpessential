@@ -135,7 +135,7 @@ function wpessential_team( $atts = array() ) {
 		$atts,
 		'wpessential_team'
 	);
-	// Team posts (wpe_team CPT with a Role field); the wpessential_team option ([name, role] rows) is the fallback.
+	// Team posts (wpe_team CPT with its Role field); the wpessential_team option ([name, role] rows) is the fallback.
 	$members = array();
 	$posts   = post_type_exists( 'wpe_team' ) ? get_posts(
 		array(
@@ -167,8 +167,7 @@ function wpessential_team( $atts = array() ) {
 	$lines = array_map( 'esc_html', explode( '|', (string) $atts['card'] ) );
 	return '<div class="wpe-ess-teamgrid"><div>' . ( '' !== $atts['over'] ? '<p class="wpe-ess-over">' . esc_html( $atts['over'] ) . '</p>' : '' )
 		. '<h2 class="wpe-ess-h2">' . esc_html( $atts['title'] ) . '</h2><p class="wpe-ess-lead">' . esc_html( $atts['lead'] ) . '</p>' . $people . '</div>'
-		. '<div class="wpe-ess-map"><iframe title="' . esc_attr__( 'Office location on Google Maps', 'hi-wpessential' ) . '" src="https://maps.google.com/maps?q=' . $q . '&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
-		. '<div class="wpe-ess-map__card"><strong>' . array_shift( $lines ) . '</strong><span>' . implode( '<br>', $lines ) . '</span>'
-		. '<a href="https://maps.google.com/?q=' . $q . '" target="_blank" rel="noopener">' . esc_html__( 'Get directions ↗', 'hi-wpessential' ) . '</a></div></div></div>';
+		. '<div class="wpe-ess-map"><div class="wpe-ess-map__card"><strong>' . array_shift( $lines ) . '</strong><span>' . implode( '<br>', $lines ) . '</span>'
+		. '<a href="https://maps.google.com/?q=' . esc_attr( $q ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'View on Google Maps ↗', 'hi-wpessential' ) . '</a></div></div></div>';
 }
 add_shortcode( 'wpessential_team', 'wpessential_team' );
