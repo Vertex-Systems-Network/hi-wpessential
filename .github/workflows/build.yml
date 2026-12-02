@@ -4,7 +4,13 @@ on:
   push:
     branches: [ main, theme-foundation ]
     tags: [ 'v*' ]
+  release:
+    types: [published]
   workflow_dispatch:
+
+concurrency:
+  group: release-build-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -17,6 +23,8 @@ jobs:
       WPES_SERVER_AUTH: ${{ secrets.WPES_SERVER_AUTH }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -46,7 +54,18 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" build/hi-wpessential.zip build/demos/*.zip --title "WPEssential $GITHUB_REF_NAME" --generate-notes
+        run: |
+          set -euo pipefail
+          if ! gh release view "$GITHUB_REF_NAME" --json body --jq .body > "$RUNNER_TEMP/existing-notes.md" 2>/dev/null; then
+            : > "$RUNNER_TEMP/existing-notes.md"
+          fi
+          python3 tools/changelog.py release-notes --tag "$GITHUB_REF_NAME" --existing "$RUNNER_TEMP/existing-notes.md" > "$RUNNER_TEMP/release-notes.md"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/release-notes.md"
+          else
+            gh release create "$GITHUB_REF_NAME" --title "WPEssential $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+          gh release upload "$GITHUB_REF_NAME" build/hi-wpessential.zip build/demos/*.zip --clobber
       # Needs repository secrets WPES_SERVER_URL (e.g. https://wpessential.org) and
       # WPES_SERVER_AUTH ("user:application-password" of an administrator). Skipped when unset.
       # Also runs from "Run workflow" (manual), so updates reach the server while the version
