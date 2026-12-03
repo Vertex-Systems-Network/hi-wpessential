@@ -50,7 +50,7 @@ function wpessential_motion() {
 	// Site Settings > Hover & motion; the old Theme Options value is still read until it is saved there.
 	$site   = wpessential_site_values();
 	$legacy = (array) get_option( 'wpessential_motion', array() );
-	$preset = (string) ( $site['motion_preset'] ?? ( $legacy['preset'] ?? 'subtle' ) );
+	$preset = (string) apply_filters( 'wpessential_site_kit_motion_preset', $site['motion_preset'] ?? ( $legacy['preset'] ?? 'subtle' ) );
 	if ( ! empty( $site['motion_off'] ) ) {
 		$preset = 'none';
 	}
