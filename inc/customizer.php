@@ -1430,7 +1430,7 @@ add_action(
 			__( 'Site Settings', 'hi-wpessential' ),
 			__( 'Site Settings', 'hi-wpessential' ),
 			'edit_theme_options',
-			wpessential_site_owned_palette_keys() ? 'customize.php?autofocus[section]=wpessential_site_kit_colors' : 'customize.php?autofocus[section]=wpessential_site_colors'
+			'customize.php?autofocus[section]=wpessential_site_colors'
 		);
 	}
 );

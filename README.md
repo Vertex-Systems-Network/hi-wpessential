@@ -1,5 +1,7 @@
 # Hi WPEssential
 
+**2026-12-03 — Customizer navigation correction:** Site Settings links directly to the theme's Colours section, including the shared WPEssential controls when the plugin is active.
+
 **A fast, multi-niche WordPress block theme, native for both Gutenberg and Elementor.**
 
 Pair the theme with the optional WPEssential plugin to import a demo with your favourite builder.
