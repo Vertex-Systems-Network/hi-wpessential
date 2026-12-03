@@ -1,5 +1,7 @@
 # Hi WPEssential
 
+**2026-12-03 — Shared motion preset in progress:** The theme's scroll-animation selector can read the paired plugin's canonical Site Tools Kit value while retaining its saved theme default as fallback.
+
 **2026-12-03 — Customizer navigation correction:** Site Settings links directly to the theme's Colours section, including the shared WPEssential controls when the plugin is active.
 
 **A fast, multi-niche WordPress block theme, native for both Gutenberg and Elementor.**
