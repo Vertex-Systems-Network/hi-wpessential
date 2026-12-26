@@ -58,7 +58,15 @@ try {
   await page.goto(editorURL,{waitUntil:'domcontentloaded'});
  }
  await page.waitForFunction(()=>document.querySelector('#elementor-preview-iframe')?.contentDocument?.body?.innerText.includes('Studio portfolio'),{timeout:60000});
- console.log('Elementor editor loaded the test heading');
+ await page.waitForFunction(()=>{
+  const preview=document.querySelector('#elementor-preview-iframe');
+  const box=preview?.getBoundingClientRect();
+  return box && box.width>200 && document.elementFromPoint(box.x+box.width/2,box.y+box.height/2)===preview;
+ },{timeout:90000});
+ const frame=await (await page.$('#elementor-preview-iframe')).contentFrame();
+ await frame.click('.elementor-widget-heading .elementor-heading-title');
+ await page.waitForNetworkIdle({idleTime:1200,timeout:12000}).catch(()=>{});
+ console.log('Elementor editor heading clicked',await page.evaluate(()=>document.body.innerText.slice(0,220)));
 } catch(e){console.log('Editor failure',e.message,await page.evaluate(()=>document.body.innerText.slice(0,250)));failed=true;}
 await page.screenshot({path:'review/editor.png'});
 }finally{await browser.close();}
