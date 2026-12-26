@@ -2,7 +2,7 @@
 set -euo pipefail
 bash tools/build-zips.sh --theme-only
 mkdir -p build/review
-cp tools/{review.mjs,guest.mjs,fixtures.php} build/
+cp tools/{review.mjs,guest.mjs,fixtures.php,order-check.php} build/
 cd build
 npm install --no-audit --no-fund --no-save puppeteer-core@24 @wp-playground/cli@3.1.72
 for plugin in theme-check woocommerce elementor; do
@@ -29,9 +29,15 @@ if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) { throw new Exception
   steps.push({step:'activatePlugin',pluginPath:name+'/'+name+'.php'});
 }
 steps.push({step:'runPHP',code:fs.readFileSync('fixtures.php','utf8')});
+if(process.env.SUITE==='guest'){
+  steps.push({step:'writeFile',path:'/wordpress/wp-content/mu-plugins/test-order.php',data:fs.readFileSync('order-check.php','utf8')});
+}
 fs.writeFileSync('blueprint.json',JSON.stringify({steps}));
 JS
 mounts=()
+if [[ "${SUITE:-review}" == guest ]]; then
+  mounts+=(--login=false)
+fi
 for plugin in theme-check woocommerce elementor; do
   mounts+=("--mount=$PWD/$plugin:/wordpress/wp-content/plugins/$plugin")
 done

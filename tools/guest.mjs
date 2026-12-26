@@ -44,8 +44,11 @@ try {
  await click('.wc-block-components-checkout-place-order-button');
  await has('Order received');
  const order=await page.evaluate(()=>document.body.innerText);
- for(const expected of ['Canvas Bag','Test delivery','$7.00','$37.00','Shipping address','94105'])assert.ok(order.includes(expected),expected);
+ for(const expected of ['Canvas Bag','$7.00','$37.00','Shipping address','94105'])assert.ok(order.includes(expected),expected);
  assert.equal(await page.$('body.logged-in'),null);
+ const data=JSON.parse(fs.readFileSync('review/shipping.json'));
+ console.log('Saved shipping',data);
+ assert.deepEqual(data,{guest:true,delivery:'Test delivery',cost:7,total:37,postcode:'94105'});
  await shot('physical-confirmation');
  console.log('PASS guest order: physical product $30, delivery $7, total $37, shipping address verified');
 } catch(e){console.error('Shipping',e.message,await page.evaluate(()=>document.body.innerText.slice(-1100)));await page.screenshot({path:'review/shipping-failure.png',fullPage:true});failed=true;}
@@ -60,6 +63,7 @@ try {
  await page.waitForFunction(()=>!document.querySelector('button[name=register]')?.disabled);
  await click('button[name=register]');
  await has('Dashboard');
+ assert.equal(await page.$('#wpadminbar'),null);
  await shot('customer-dashboard');
  await logout();
  await page.type('#username',email);
@@ -67,6 +71,8 @@ try {
  await click('button[name=login]');
  await has('Dashboard');
  await page.waitForSelector('.woocommerce-MyAccount-navigation-link--orders');
+ await go(new URL('edit-account/',site.routes.account).href);
+ assert.equal(await page.$eval('#account_email',el=>el.value),email);
  console.log('PASS guest registration, logout and customer login');
 } catch(e){console.error('Registration',e.message,await page.evaluate(()=>document.body.innerText.slice(0,620)));failed=true;}
 await browser.close();
