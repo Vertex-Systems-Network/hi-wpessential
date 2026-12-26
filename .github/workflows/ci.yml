@@ -57,3 +57,25 @@ jobs:
       - name: Test packaged theme in WordPress Playground
         timeout-minutes: 8
         run: bash tools/playground-test.sh
+
+  playground-integration:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check theme and render storefront and Elementor in Chrome
+        run: bash tools/integration.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playground-review
+          path: build/review/
+          if-no-files-found: warn
