@@ -1,9 +1,11 @@
 <?php
 /**
- * Roadmap votes.
+ * Blog category navigation and post bylines.
  *
  * @package WPEssential
  */
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Blog category chips (Figma 14): an "All" chip first, marked current on the posts page.

@@ -52,7 +52,7 @@ Every demo is available for **Gutenberg** and **Elementor**. New demos are added
 
 ## Requirements
 
-- WordPress 6.5 or newer
+- WordPress 6.6 or newer
 - PHP 7.4 or newer
 - Optional: Elementor, WooCommerce, The Events Calendar, WPML or Polylang (each demo lists what it needs and installs it for you)
 
