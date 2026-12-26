@@ -12,7 +12,6 @@ done
 node --input-type=module <<'JS'
 import fs from 'node:fs';
 const steps = JSON.parse(fs.readFileSync('../tools/playground.json')).steps;
-const theme = steps.pop();
 for(const name of ['theme-check','elementor','woocommerce']){
   if(name==='woocommerce'){
     steps.push({step:'runPHP',code:`<?php
@@ -29,7 +28,6 @@ if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) { throw new Exception
   }
   steps.push({step:'activatePlugin',pluginPath:name+'/'+name+'.php'});
 }
-steps.push(theme);
 steps.push({step:'runPHP',code:fs.readFileSync('fixtures.php','utf8')});
 fs.writeFileSync('blueprint.json',JSON.stringify({steps}));
 JS
