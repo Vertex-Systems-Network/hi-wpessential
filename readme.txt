@@ -3,7 +3,7 @@ Contributors: wpessential
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.001
+Stable tag: 1.0.002
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,10 @@ The theme ships translated into 20 languages. Translations from translate.wordpr
 
 == Changelog ==
 
+= 1.0.002 =
+* Restore skip links, use Site Editor styles and translate pattern content.
+* Remove automatic content migration, shop-specific logic and front-end promotions.
+
 = 1.0.001 =
 * Fix Theme Check translation parsing and update theme metadata.
 
@@ -73,6 +77,5 @@ The theme ships translated into 20 languages. Translations from translate.wordpr
 * Space Grotesk, (C) Florian Karsten, SIL Open Font License 1.1, https://github.com/florian-karsten/space-grotesk
 * DM Sans, (C) Colophon Foundry / Google, SIL Open Font License 1.1, https://github.com/googlefonts/dm-fonts
 * Bricolage Grotesque, (C) 2022 The Bricolage Grotesque Project Authors, SIL Open Font License 1.1, https://github.com/ateliertriay/bricolage
-* Pickr 1.9.1 (colour picker in Site Settings), (C) 2018-2021 Simon Reinisch, MIT License, https://github.com/Simonwep/pickr (source in assets/vendor/pickr/src)
 * Sun and moon icons in the light/dark toggle: Font Awesome Free 6, (C) Fonticons, Inc., CC BY 4.0, https://fontawesome.com/license/free
 * Images in assets/images (hero, post-1 to post-3, demo-business, team-1 to team-4) were generated with AI for this theme by the WPEssential Team and are released under GPLv2 or later.
