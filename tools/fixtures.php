@@ -17,6 +17,25 @@ $product->set_regular_price( '24' );
 $product->set_virtual( true );
 $product->set_status( 'publish' );
 $product->save();
+update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
+update_option( 'woocommerce_registration_generate_username', 'yes' );
+update_option( 'woocommerce_registration_generate_password', 'no' );
+update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+update_option( 'woocommerce_ship_to_countries', '' );
+$zone = new WC_Shipping_Zone();
+$zone->set_zone_name( 'Domestic' );
+$zone->add_location( 'US', 'country' );
+$zone->save();
+$rate = $zone->add_shipping_method( 'flat_rate' );
+update_option( "woocommerce_flat_rate_{$rate}_settings", array( 'title' => 'Test delivery', 'cost' => '7', 'tax_status' => 'none' ) );
+$physical = new WC_Product_Simple();
+$physical->set_name( 'Canvas Bag' );
+$physical->set_regular_price( '30' );
+$physical->set_virtual( false );
+$physical->set_weight( '1' );
+$physical->set_catalog_visibility( 'hidden' );
+$physical->set_status( 'publish' );
+$physical->save();
 $id = wp_insert_post( array(
     'post_type' => 'page', 'post_title' => 'Studio', 'post_status' => 'publish',
 ) );
@@ -41,6 +60,7 @@ $customer->save();
 flush_rewrite_rules( false );
 file_put_contents( '/review/site.json', wp_json_encode( array(
     'editor' => $id,
+    'physical' => get_permalink( $physical->get_id() ),
     'versions' => array( get_bloginfo( 'version' ), PHP_VERSION, WC_VERSION, ELEMENTOR_VERSION, get_plugin_data( WP_PLUGIN_DIR . '/theme-check/theme-check.php', false, false )['Version'] ),
     'routes' => array( 'home' => '/', 'elementor' => get_permalink( $id ), 'shop' => wc_get_page_permalink( 'shop' ), 'product' => get_permalink( $product->get_id() ), 'cart' => wc_get_cart_url(), 'checkout' => wc_get_checkout_url(), 'account' => wc_get_page_permalink( 'myaccount' ) ),
 ) ) );

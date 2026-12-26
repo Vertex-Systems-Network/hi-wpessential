@@ -2,7 +2,7 @@
 set -euo pipefail
 bash tools/build-zips.sh --theme-only
 mkdir -p build/review
-cp tools/{review.mjs,fixtures.php} build/
+cp tools/{review.mjs,guest.mjs,fixtures.php} build/
 cd build
 npm install --no-audit --no-fund --no-save puppeteer-core@24 @wp-playground/cli@3.1.72
 for plugin in theme-check woocommerce elementor; do
@@ -47,5 +47,5 @@ for i in {1..120}; do
 done
 if test -f review/activation.txt; then head -c 1600 review/activation.txt; fi
 head -c 5500 review/theme-check.txt
-node review.mjs
+node "${SUITE:-review}.mjs"
 grep -q '^PASS' review/theme-check.txt

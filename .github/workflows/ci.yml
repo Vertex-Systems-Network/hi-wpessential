@@ -79,3 +79,31 @@ jobs:
           name: playground-review
           path: build/review/
           if-no-files-found: warn
+
+  guest-shipping:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Register a customer and check physical delivery in Playground
+        run: SUITE=guest bash tools/integration.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playground-shipping
+          path: build/review/
+          if-no-files-found: warn
+      - name: Upload the tested WordPress.org ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: build/hi-wpessential.zip
+          if-no-files-found: error
