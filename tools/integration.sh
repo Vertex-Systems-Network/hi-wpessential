@@ -13,6 +13,19 @@ node --input-type=module <<'JS'
 import fs from 'node:fs';
 const steps = JSON.parse(fs.readFileSync('../tools/playground.json')).steps;
 for(const name of ['theme-check','woocommerce','elementor']){
+  if(name==='woocommerce'){
+    steps.push({step:'runPHP',code:`<?php
+require '/wordpress/wp-load.php';
+require_once ABSPATH . 'wp-admin/includes/admin.php';
+wp_set_current_user( 1 );
+$result = activate_plugin( 'woocommerce/woocommerce.php' );
+if ( is_wp_error( $result ) ) {
+    file_put_contents('/review/activation.txt', $result->get_error_message() . "\\n" . strip_tags( (string) $result->get_error_data() ) );
+}
+if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) { throw new Exception('WooCommerce activation failed'); }
+`});
+    continue;
+  }
   steps.push({step:'activatePlugin',pluginPath:name+'/'+name+'.php'});
 }
 steps.push({step:'runPHP',code:fs.readFileSync('fixtures.php','utf8')});
@@ -32,6 +45,7 @@ for i in {1..120}; do
   if grep -q 'Ready!' server.log; then break; fi
   sleep 2
 done
+if test -f review/activation.txt; then head -c 1600 review/activation.txt; fi
 head -c 5500 review/theme-check.txt
 node review.mjs
 grep -q '^PASS' review/theme-check.txt

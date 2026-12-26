@@ -28,8 +28,19 @@ update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( array(
         array( 'id' => 'ad987fe', 'elType' => 'widget', 'widgetType' => 'heading', 'settings' => array( 'title' => 'Studio portfolio' ), 'elements' => array() ),
     ) ),
 ) ) ) );
+$customer = new WC_Customer( 1 );
+$customer->set_billing_first_name( 'Playground' );
+$customer->set_billing_last_name( 'Tester' );
+$customer->set_billing_address_1( '1 Test Street' );
+$customer->set_billing_city( 'San Francisco' );
+$customer->set_billing_state( 'CA' );
+$customer->set_billing_country( 'US' );
+$customer->set_billing_postcode( '94105' );
+$customer->set_billing_email( 'customer@example.test' );
+$customer->save();
 flush_rewrite_rules( false );
 file_put_contents( '/review/site.json', wp_json_encode( array(
+    'editor' => $id,
     'versions' => array( get_bloginfo( 'version' ), PHP_VERSION, WC_VERSION, ELEMENTOR_VERSION, get_plugin_data( WP_PLUGIN_DIR . '/theme-check/theme-check.php', false, false )['Version'] ),
     'routes' => array( 'home' => '/', 'elementor' => get_permalink( $id ), 'shop' => wc_get_page_permalink( 'shop' ), 'product' => get_permalink( $product->get_id() ), 'cart' => wc_get_cart_url(), 'checkout' => wc_get_checkout_url(), 'account' => wc_get_page_permalink( 'myaccount' ) ),
 ) ) );

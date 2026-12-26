@@ -33,5 +33,25 @@ for(const width of [1440,390]){
   } catch(e){console.error(name,e.message);failed=true;}
  }
 }
+await page.setViewport({width:1440,height:950});
+try {
+ await page.goto(site.routes.checkout,{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.body.innerText.includes('Direct bank transfer'));
+ await page.waitForNetworkIdle({idleTime:800,timeout:10000}).catch(()=>{});
+ await page.click('.wc-block-components-checkout-place-order-button');
+ await page.waitForFunction(()=>location.pathname.includes('order-received')&&document.body.innerText.includes('Studio Notebook'),{timeout:45000});
+ console.log('Offline order confirmed',await page.evaluate(()=>document.querySelector('main')?.innerText.slice(0,150)));
+ if(await page.evaluate(()=>document.body.innerText.includes('[wpessential_order_received]')))failed=true;
+} catch(e){
+ console.log('Checkout failure',e.message,await page.evaluate(()=>[...document.querySelectorAll('[role=alert],.wc-block-components-validation-error')].map(n=>n.innerText).slice(0,6)));
+ failed=true;
+}
+await page.screenshot({path:'review/order.png',fullPage:true});
+try {
+ await page.goto('http://127.0.0.1:9400/wp-admin/post.php?post='+site.editor+'&action=elementor',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.querySelector('#elementor-preview-iframe')?.contentDocument?.body?.innerText.includes('Studio portfolio'),{timeout:60000});
+ console.log('Elementor editor loaded the test heading');
+} catch(e){console.log('Editor failure',e.message,await page.evaluate(()=>document.body.innerText.slice(0,250)));failed=true;}
+await page.screenshot({path:'review/editor.png'});
 }finally{await browser.close();}
 if(failed)process.exitCode=1;
