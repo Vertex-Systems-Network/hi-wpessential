@@ -1,6 +1,6 @@
 # Hi WPEssential
 
-**2026-12-04 — Shared motion preset:** The theme reads the paired plugin's canonical Site Tools Kit value, with the saved theme setting as fallback.
+**2026-12-04 — Shared motion preset:** The theme reads the paired plugin's canonical Site Tools Kit value, with the subtle preset as fallback.
 
 Use Appearance → Editor → Styles for typography, colours and spacing. Select a page template in the editor to change layouts.
 

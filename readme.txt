@@ -15,7 +15,7 @@ Hi WPEssential is a fast, multi-niche block theme that is native for both Gutenb
 Theme documentation: https://github.com/Vertex-Systems-Network/hi-wpessential/wiki
 
 = Two builders, one design =
-Every layout is available for Gutenberg (core blocks) and styled for Elementor (native widgets and Kit globals). Choose your builder; the look stays the same.
+Build pages with core blocks or choose a full-width or blank template for Elementor. The theme registers Theme Builder locations and leaves existing Elementor Kit settings alone on activation.
 
 = Features =
 * theme.json design system with a style variation per niche and bundled local fonts.

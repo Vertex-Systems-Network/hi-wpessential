@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Header — Shop (search + account + cart)
+ * Title: Header — Shop (product search and navigation)
  * Slug: wpessential/header-shop
  * Categories: wpessential-headers
  * Block Types: core/template-part/header
