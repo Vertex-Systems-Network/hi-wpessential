@@ -2,7 +2,7 @@
 
 **2026-12-04 — Shared motion preset:** The theme reads the paired plugin's canonical Site Tools Kit value, with the saved theme setting as fallback.
 
-**2026-12-03 — Customizer navigation correction:** Site Settings links directly to the theme's Colours section, including the shared WPEssential controls when the plugin is active.
+Use Appearance → Editor → Styles for typography, colours and spacing. Select a page template in the editor to change layouts.
 
 **A fast, multi-niche WordPress block theme, native for both Gutenberg and Elementor.**
 

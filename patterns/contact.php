@@ -23,7 +23,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"text-muted"} -->
-<p class="has-text-muted-color has-text-color">hello@example.com</p>
+<p class="has-text-muted-color has-text-color"><?php esc_html_e( 'hello@example.com', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --><!-- wp:group {"className":"is-style-wpe-card wpe-feature-card","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
@@ -37,7 +37,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"text-muted"} -->
-<p class="has-text-muted-color has-text-color">+92 42 0000 0000</p>
+<p class="has-text-muted-color has-text-color"><?php esc_html_e( '+92 42 0000 0000', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --><!-- wp:group {"className":"is-style-wpe-card wpe-feature-card","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
@@ -51,7 +51,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"text-muted"} -->
-<p class="has-text-muted-color has-text-color">Lahore, Pakistan</p>
+<p class="has-text-muted-color has-text-color"><?php esc_html_e( 'Lahore, Pakistan', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --><!-- wp:group {"className":"is-style-wpe-card wpe-feature-card","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->

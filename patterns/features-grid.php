@@ -12,15 +12,15 @@
 <!-- wp:group {"tagName":"section","align":"full","backgroundColor":"surface-alt","className":"wpe-section","layout":{"type":"constrained","contentSize":"1200px"}} -->
 <section class="wp-block-group alignfull wpe-section has-surface-alt-background-color has-background"><!-- wp:group {"className":"wpe-center","layout":{"type":"constrained","contentSize":"760px"}} -->
 <div class="wp-block-group wpe-center"><!-- wp:paragraph {"className":"is-style-wpe-overline"} -->
-<p class="is-style-wpe-overline"><?php esc_html_e( 'Why Hi WPEssential', 'hi-wpessential' ); ?></p>
+<p class="is-style-wpe-overline"><?php esc_html_e( 'Our services', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Everything a modern site needs, nothing it doesn’t', 'hi-wpessential' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'From the first sketch to opening day', 'hi-wpessential' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"text-muted","fontSize":"body-l"} -->
-<p class="has-text-muted-color has-text-color has-body-l-font-size"><?php esc_html_e( 'Built on theme.json and native blocks, with first-class Elementor support.', 'hi-wpessential' ); ?></p>
+<p class="has-text-muted-color has-text-color has-body-l-font-size"><?php esc_html_e( 'Choose the help you need at each stage of your project.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -31,11 +31,11 @@
 <!-- /wp:html -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'One-click demo import', 'hi-wpessential' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Research', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Pick a demo, choose your builder, import. Content and settings land exactly as previewed.', 'hi-wpessential' ); ?></p>
+<p><?php esc_html_e( 'We talk to the people who will use the finished work.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -45,11 +45,11 @@
 <!-- /wp:html -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Gutenberg &amp; Elementor', 'hi-wpessential' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Planning', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Every demo ships twice — native blocks and Elementor — sharing one set of design tokens.', 'hi-wpessential' ); ?></p>
+<p><?php esc_html_e( 'We agree on priorities, costs and a schedule.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -59,11 +59,11 @@
 <!-- /wp:html -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Blazing fast', 'hi-wpessential' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Design', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'No jQuery, per-block CSS and a small stylesheet keep Core Web Vitals green.', 'hi-wpessential' ); ?></p>
+<p><?php esc_html_e( 'We turn your brief into a set of visual options.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -75,11 +75,11 @@
 <!-- /wp:html -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Automatic plugin setup', 'hi-wpessential' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Prototypes', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Required plugins install and activate themselves when you import a demo.', 'hi-wpessential' ); ?></p>
+<p><?php esc_html_e( 'Try a working model before committing to a design.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -89,11 +89,11 @@
 <!-- /wp:html -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'WooCommerce ready', 'hi-wpessential' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Testing', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Designed shop, product, cart, checkout and account pages — not default templates.', 'hi-wpessential' ); ?></p>
+<p><?php esc_html_e( 'We watch how people use the design and fix what gets in their way.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -103,11 +103,11 @@
 <!-- /wp:html -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Pro license &amp; updates', 'hi-wpessential' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Handover', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Connect a license once to unlock Pro demos, premium blocks and updates.', 'hi-wpessential' ); ?></p>
+<p><?php esc_html_e( 'We share the finished work and show your team how to maintain it.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>

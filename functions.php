@@ -15,7 +15,6 @@ define( 'WPESSENTIAL_DIR', get_template_directory() );
 define( 'WPESSENTIAL_URI', get_template_directory_uri() );
 
 require WPESSENTIAL_DIR . '/inc/setup.php';
-require WPESSENTIAL_DIR . '/inc/class-prefix-migration.php';
 require WPESSENTIAL_DIR . '/inc/assets.php';
 require WPESSENTIAL_DIR . '/inc/block-styles.php';
 require WPESSENTIAL_DIR . '/inc/patterns.php';
@@ -23,13 +22,7 @@ require WPESSENTIAL_DIR . '/inc/layouts.php';
 require WPESSENTIAL_DIR . '/inc/core-bridge.php';
 require WPESSENTIAL_DIR . '/inc/scheme.php';
 require WPESSENTIAL_DIR . '/inc/motion.php';
-require WPESSENTIAL_DIR . '/inc/fonts.php';
 require WPESSENTIAL_DIR . '/inc/roadmap.php';
-require WPESSENTIAL_DIR . '/inc/customizer-fields.php';
-require WPESSENTIAL_DIR . '/inc/customizer.php';
-
-require WPESSENTIAL_DIR . '/inc/class-pagesettings.php';
-\WPEssential\Theme\PageSettings::hooks();
 
 // Elementor may load before or after the theme.
 if ( did_action( 'elementor/loaded' ) ) {

@@ -20,9 +20,9 @@ $wpessential_icons  = array(
 	'user'   => '<span class="wpe-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>',
 );
 $wpessential_values = array(
-	array( 'bolt', __( 'Performance first', 'hi-wpessential' ), __( 'Every demo has a performance budget and is tested on a mid-range phone.', 'hi-wpessential' ) ),
+	array( 'bolt', __( 'Performance first', 'hi-wpessential' ), __( 'We check how our work performs on everyday devices.', 'hi-wpessential' ) ),
 	array( 'check', __( 'Accessible by default', 'hi-wpessential' ), __( 'WCAG 2.1 AA colors, focus states and semantic markup out of the box.', 'hi-wpessential' ) ),
-	array( 'layers', __( 'No lock-in', 'hi-wpessential' ), __( 'Content lives in core blocks or Elementor — switch themes any time.', 'hi-wpessential' ) ),
+	array( 'layers', __( 'No lock-in', 'hi-wpessential' ), __( 'We deliver editable files you can use independently.', 'hi-wpessential' ) ),
 	array( 'user', __( 'Human support', 'hi-wpessential' ), __( 'Real developers answer your tickets, usually within a day.', 'hi-wpessential' ) ),
 );
 ?>

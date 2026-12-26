@@ -16,29 +16,28 @@
 
 <!-- wp:group {"className":"is-style-wpe-logos","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group is-style-wpe-logos"><!-- wp:paragraph {"textColor":"text-muted","fontSize":"h4"} -->
-<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong>Northwind</strong></p>
+<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong><?php esc_html_e( 'Northwind', 'hi-wpessential' ); ?></strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"text-muted","fontSize":"h4"} -->
-<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong>Lumen Studio</strong></p>
+<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong><?php esc_html_e( 'Lumen Studio', 'hi-wpessential' ); ?></strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"text-muted","fontSize":"h4"} -->
-<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong>Kitecraft</strong></p>
+<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong><?php esc_html_e( 'Kitecraft', 'hi-wpessential' ); ?></strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"text-muted","fontSize":"h4"} -->
-<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong>Orbitly</strong></p>
+<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong><?php esc_html_e( 'Orbitly', 'hi-wpessential' ); ?></strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"text-muted","fontSize":"h4"} -->
-<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong>Fieldhouse</strong></p>
+<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong><?php esc_html_e( 'Fieldhouse', 'hi-wpessential' ); ?></strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"text-muted","fontSize":"h4"} -->
-<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong>Mosaic &amp; Co</strong></p>
+<p class="has-text-muted-color has-text-color has-h-4-font-size"><strong><?php esc_html_e( 'Mosaic & Co', 'hi-wpessential' ); ?></strong></p>
 <!-- /wp:paragraph -->
-
 </div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->

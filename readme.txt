@@ -19,12 +19,12 @@ Every layout is available for Gutenberg (core blocks) and styled for Elementor (
 
 = Features =
 * theme.json design system with a style variation per niche and bundled local fonts.
-* Site Settings in the Customizer: colours (light and dark), typography, buttons, forms, corners, header, links, shadows, hover effects and scroll animations.
+* Use Appearance > Editor > Styles to adjust colours, typography and spacing.
 * Light / dark toggle for visitors that follows the device setting and remembers the choice.
 * Hover effects (zoom, lift, glow, underline, image swap) and animation presets (subtle, editorial, playful, dynamic), all off for visitors who prefer reduced motion.
 * Responsive at 1920, 1440, 1280, 1024, 768, 560, 480, 360 and 320 px, with an off-canvas menu on smaller screens.
 * WooCommerce styling for the shop, product, cart, checkout and account pages.
-* Per-page design settings: hide the title or featured image, content width, spacing and background.
+* Page templates for full-width, landing, blank and no-title layouts.
 * Full-page patterns (About, Services, Pricing, Contact, FAQ) and shop sections.
 * Accessible: WCAG 2.2 AA contrast, skip link, visible focus states and reduced-motion support.
 * RTL support and a wpml-config.xml for WPML and Polylang.
@@ -54,7 +54,7 @@ Create a page, choose the "Full width" template, then pick the matching layout f
 Yes. The header has a light/dark toggle. The first visit follows the device setting, and the choice is stored in the visitor's browser only (no cookie, nothing sent to a server). Turn it off with add_filter( 'wpessential_scheme_toggle', '__return_false' ).
 
 = Does the theme collect any data? =
-No. The theme does not track visitors or send data anywhere. When "Google Fonts are served from this site" is chosen in Site Settings, the selected fonts are downloaded once from Google to your uploads folder when you save.
+The theme uses bundled fonts and stores the visitor’s light or dark preference in the browser.
 
 = Which languages are included? =
 The theme ships translated into 20 languages. Translations from translate.wordpress.org, when available, take priority.

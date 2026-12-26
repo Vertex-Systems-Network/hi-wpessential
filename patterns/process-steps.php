@@ -16,7 +16,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Live in four simple steps', 'hi-wpessential' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Four steps to launch', 'hi-wpessential' ); ?></h2>
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
@@ -24,51 +24,51 @@
 <!-- wp:columns {"className":"wpe-columns-stretch"} -->
 <div class="wp-block-columns wpe-columns-stretch"><!-- wp:column {"className":"is-style-wpe-card-dark wpe-feature-card"} -->
 <div class="wp-block-column is-style-wpe-card-dark wpe-feature-card"><!-- wp:paragraph {"className":"wpe-stat-number"} -->
-<p class="wpe-stat-number">01</p>
+<p class="wpe-stat-number"><?php esc_html_e( '01', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Pick a demo', 'hi-wpessential' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Share your idea', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Browse 40+ demos and preview them live.', 'hi-wpessential' ); ?></p>
+<p><?php esc_html_e( 'Tell us who you want to reach.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --><!-- wp:column {"className":"is-style-wpe-card-dark wpe-feature-card"} -->
 <div class="wp-block-column is-style-wpe-card-dark wpe-feature-card"><!-- wp:paragraph {"className":"wpe-stat-number"} -->
-<p class="wpe-stat-number">02</p>
+<p class="wpe-stat-number"><?php esc_html_e( '02', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Choose a builder', 'hi-wpessential' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Choose a direction', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Gutenberg or Elementor — same design.', 'hi-wpessential' ); ?></p>
+<p><?php esc_html_e( 'Compare sketches and agree on a plan.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --><!-- wp:column {"className":"is-style-wpe-card-dark wpe-feature-card"} -->
 <div class="wp-block-column is-style-wpe-card-dark wpe-feature-card"><!-- wp:paragraph {"className":"wpe-stat-number"} -->
-<p class="wpe-stat-number">03</p>
+<p class="wpe-stat-number"><?php esc_html_e( '03', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Import in one click', 'hi-wpessential' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Review a draft', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Plugins, content and settings are set up for you.', 'hi-wpessential' ); ?></p>
+<p><?php esc_html_e( 'Try the first version and share feedback.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --><!-- wp:column {"className":"is-style-wpe-card-dark wpe-feature-card"} -->
 <div class="wp-block-column is-style-wpe-card-dark wpe-feature-card"><!-- wp:paragraph {"className":"wpe-stat-number"} -->
-<p class="wpe-stat-number">04</p>
+<p class="wpe-stat-number"><?php esc_html_e( '04', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Make it yours', 'hi-wpessential' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Launch', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Edit text, swap images and publish.', 'hi-wpessential' ); ?></p>
+<p><?php esc_html_e( 'Publish the finished project.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>

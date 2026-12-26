@@ -21,34 +21,33 @@
 <!-- /wp:group -->
 
 <!-- wp:details {"showContent":true} -->
-<details class="wp-block-details" open><summary><?php esc_html_e( 'Is Hi WPEssential free?', 'hi-wpessential' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Yes. The theme and 12 demos are free forever. Pro unlocks 40+ demos, premium blocks and priority support.', 'hi-wpessential' ); ?></p>
+<details class="wp-block-details" open><summary><?php esc_html_e( 'How do we get started?', 'hi-wpessential' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'Tell us what you want to make and who will use it. We will suggest a first step.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary><?php esc_html_e( 'Which page builders are supported?', 'hi-wpessential' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'The native block editor (Gutenberg) and Elementor. Every demo ships in both versions.', 'hi-wpessential' ); ?></p>
+<details class="wp-block-details"><summary><?php esc_html_e( 'What should I bring to our first meeting?', 'hi-wpessential' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'Bring any sketches, examples or notes that explain your idea.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary><?php esc_html_e( 'Will importing a demo delete my content?', 'hi-wpessential' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'No. Demo content is added alongside your existing posts, and you choose what to import.', 'hi-wpessential' ); ?></p>
+<details class="wp-block-details"><summary><?php esc_html_e( 'Can we work together remotely?', 'hi-wpessential' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'Yes. We can review drafts together by video or in writing.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary><?php esc_html_e( 'Do I need Elementor Pro?', 'hi-wpessential' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'No. Elementor free is enough for every demo. Elementor Pro Theme Builder headers and footers are also supported.', 'hi-wpessential' ); ?></p>
+<details class="wp-block-details"><summary><?php esc_html_e( 'How do you estimate costs?', 'hi-wpessential' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'We agree on the work, timeline and budget before starting.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary><?php esc_html_e( 'Is the theme translation-ready and RTL compatible?', 'hi-wpessential' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Yes. All strings are translatable and layouts mirror correctly for languages such as Urdu and Arabic.', 'hi-wpessential' ); ?></p>
+<details class="wp-block-details"><summary><?php esc_html_e( 'Can I request changes?', 'hi-wpessential' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'Yes. Each stage includes time for feedback and revisions.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
-
 </section>
 <!-- /wp:group -->

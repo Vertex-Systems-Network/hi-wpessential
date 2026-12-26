@@ -27,11 +27,11 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"text-muted"} -->
-<p class="has-text-muted-color has-text-color"><?php esc_html_e( 'We started as an agency rebuilding the same sites over and over. Hi WPEssential replaces that repetition with demos you can trust: accessible markup, real performance budgets and no lock-in. Your content stays yours, whichever builder you choose.', 'hi-wpessential' ); ?></p>
+<p class="has-text-muted-color has-text-color"><?php esc_html_e( 'We started at a shared desk, designing signs for our neighbours. Today we work with local businesses on everything from shopfronts to websites.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"wpe-bx-inline-stats"} -->
-<p class="wpe-bx-inline-stats"><span><b>12 yrs</b><?php esc_html_e( 'Building for WordPress', 'hi-wpessential' ); ?></span><span><b>18k+</b><?php esc_html_e( 'Active installs', 'hi-wpessential' ); ?></span><span><b>24h</b><?php esc_html_e( 'Support response', 'hi-wpessential' ); ?></span></p>
+<p class="wpe-bx-inline-stats"><span><b><?php esc_html_e( '12 yrs', 'hi-wpessential' ); ?></b><?php esc_html_e( 'In business', 'hi-wpessential' ); ?></span><span><b><?php esc_html_e( '120+', 'hi-wpessential' ); ?></b><?php esc_html_e( 'Projects completed', 'hi-wpessential' ); ?></span><span><b><?php esc_html_e( '24h', 'hi-wpessential' ); ?></b><?php esc_html_e( 'Support response', 'hi-wpessential' ); ?></span></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>

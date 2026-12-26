@@ -13,7 +13,7 @@
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"wpe-section wpe-section--sm wpe-page-hero wpe-center","backgroundColor":"surface-alt","layout":{"type":"constrained","contentSize":"760px"}} -->
 <section class="wp-block-group alignfull wpe-section wpe-section--sm wpe-page-hero wpe-center has-surface-alt-background-color has-background"><!-- wp:paragraph {"className":"wpe-crumbs","fontSize":"small"} -->
-<p class="wpe-crumbs has-small-font-size"><a href="/"><?php esc_html_e( 'Home', 'hi-wpessential' ); ?></a> / <?php esc_html_e( 'Services', 'hi-wpessential' ); ?></p>
+<p class="wpe-crumbs has-small-font-size"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'hi-wpessential' ); ?></a> / <?php esc_html_e( 'Services', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"fontSize":"h1"} -->
@@ -21,7 +21,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-wpe-lead"} -->
-<p class="is-style-wpe-lead"><?php esc_html_e( 'Use Hi WPEssential yourself, or let our team set up, customize and maintain your site.', 'hi-wpessential' ); ?></p>
+<p class="is-style-wpe-lead"><?php esc_html_e( 'Choose help with design, development or ongoing maintenance.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->
 
