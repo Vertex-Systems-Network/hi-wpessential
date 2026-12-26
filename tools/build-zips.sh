@@ -21,6 +21,11 @@ tar -C "$ROOT" "${EXCLUDES[@]}" --exclude='.DS_Store' --exclude='__pycache__' -c
 # The unzipped theme folder too, for the CI artifact (no zip inside a zip).
 mkdir -p "$OUT/theme" && cp -a "$STAGE/hi-wpessential" "$OUT/theme/"
 
+if [[ "${1:-}" == "--theme-only" ]]; then
+  unzip -tq "$OUT/hi-wpessential.zip"
+  exit 0
+fi
+
 # Demo packages.
 python3 "$ROOT/tools/demo-builder/build.py" --zip >/dev/null
 cp "$ROOT"/dist/*.zip "$OUT/demos/"

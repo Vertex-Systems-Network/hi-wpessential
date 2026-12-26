@@ -16,7 +16,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Guides for faster, better WordPress sites', 'hi-wpessential' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Latest posts', 'hi-wpessential' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 

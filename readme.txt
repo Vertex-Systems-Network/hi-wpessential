@@ -1,9 +1,9 @@
 === Hi WPEssential ===
 Contributors: wpessential
-Requires at least: 6.5
-Tested up to: 7.1
+Requires at least: 6.6
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.001
+Stable tag: 1.0.002
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,16 +15,16 @@ Hi WPEssential is a fast, multi-niche block theme that is native for both Gutenb
 Theme documentation: https://github.com/Vertex-Systems-Network/hi-wpessential/wiki
 
 = Two builders, one design =
-Every layout is available for Gutenberg (core blocks) and styled for Elementor (native widgets and Kit globals). Choose your builder; the look stays the same.
+Build pages with core blocks or choose a full-width or blank template for Elementor. The theme registers Theme Builder locations and leaves existing Elementor Kit settings alone on activation.
 
 = Features =
 * theme.json design system with a style variation per niche and bundled local fonts.
-* Site Settings in the Customizer: colours (light and dark), typography, buttons, forms, corners, header, links, shadows, hover effects and scroll animations.
+* Use Appearance > Editor > Styles to adjust colours, typography and spacing.
 * Light / dark toggle for visitors that follows the device setting and remembers the choice.
 * Hover effects (zoom, lift, glow, underline, image swap) and animation presets (subtle, editorial, playful, dynamic), all off for visitors who prefer reduced motion.
 * Responsive at 1920, 1440, 1280, 1024, 768, 560, 480, 360 and 320 px, with an off-canvas menu on smaller screens.
 * WooCommerce styling for the shop, product, cart, checkout and account pages.
-* Per-page design settings: hide the title or featured image, content width, spacing and background.
+* Page templates for full-width, landing, blank and no-title layouts.
 * Full-page patterns (About, Services, Pricing, Contact, FAQ) and shop sections.
 * Accessible: WCAG 2.2 AA contrast, skip link, visible focus states and reduced-motion support.
 * RTL support and a wpml-config.xml for WPML and Polylang.
@@ -54,12 +54,16 @@ Create a page, choose the "Full width" template, then pick the matching layout f
 Yes. The header has a light/dark toggle. The first visit follows the device setting, and the choice is stored in the visitor's browser only (no cookie, nothing sent to a server). Turn it off with add_filter( 'wpessential_scheme_toggle', '__return_false' ).
 
 = Does the theme collect any data? =
-No. The theme does not track visitors or send data anywhere. When "Google Fonts are served from this site" is chosen in Site Settings, the selected fonts are downloaded once from Google to your uploads folder when you save.
+The theme uses bundled fonts and stores the visitor’s light or dark preference in the browser.
 
 = Which languages are included? =
 The theme ships translated into 20 languages. Translations from translate.wordpress.org, when available, take priority.
 
 == Changelog ==
+
+= 1.0.002 =
+* Restore skip links, use Site Editor styles and translate pattern content.
+* Remove automatic content migration, shop-specific logic and front-end promotions.
 
 = 1.0.001 =
 * Fix Theme Check translation parsing and update theme metadata.
@@ -73,6 +77,5 @@ The theme ships translated into 20 languages. Translations from translate.wordpr
 * Space Grotesk, (C) Florian Karsten, SIL Open Font License 1.1, https://github.com/florian-karsten/space-grotesk
 * DM Sans, (C) Colophon Foundry / Google, SIL Open Font License 1.1, https://github.com/googlefonts/dm-fonts
 * Bricolage Grotesque, (C) 2022 The Bricolage Grotesque Project Authors, SIL Open Font License 1.1, https://github.com/ateliertriay/bricolage
-* Pickr 1.9.1 (colour picker in Site Settings), (C) 2018-2021 Simon Reinisch, MIT License, https://github.com/Simonwep/pickr (source in assets/vendor/pickr/src)
 * Sun and moon icons in the light/dark toggle: Font Awesome Free 6, (C) Fonticons, Inc., CC BY 4.0, https://fontawesome.com/license/free
 * Images in assets/images (hero, post-1 to post-3, demo-business, team-1 to team-4) were generated with AI for this theme by the WPEssential Team and are released under GPLv2 or later.

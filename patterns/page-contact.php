@@ -21,7 +21,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-wpe-lead"} -->
-<p class="is-style-wpe-lead"><?php esc_html_e( 'Questions about demos, licensing or a custom build? Our team replies within one business day.', 'hi-wpessential' ); ?></p>
+<p class="is-style-wpe-lead"><?php esc_html_e( 'Tell us about your project and how to reach you.', 'hi-wpessential' ); ?></p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->
 

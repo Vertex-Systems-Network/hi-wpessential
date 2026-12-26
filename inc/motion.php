@@ -47,13 +47,7 @@ function wpessential_motion_presets() {
  * @return array{preset: string, dynamic: bool}
  */
 function wpessential_motion() {
-	// Site Settings > Hover & motion; the old Theme Options value is still read until it is saved there.
-	$site   = wpessential_site_values();
-	$legacy = (array) get_option( 'wpessential_motion', array() );
-	$preset = (string) apply_filters( 'wpessential_site_kit_motion_preset', $site['motion_preset'] ?? ( $legacy['preset'] ?? 'subtle' ) );
-	if ( ! empty( $site['motion_off'] ) ) {
-		$preset = 'none';
-	}
+	$preset = (string) apply_filters( 'wpessential_site_kit_motion_preset', 'subtle' );
 	$preset = array_key_exists( $preset, wpessential_motion_presets() ) ? $preset : 'subtle';
 	return array(
 		'preset'  => $preset,

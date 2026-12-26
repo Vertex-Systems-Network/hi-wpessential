@@ -4,8 +4,7 @@
  *
  * - Registers Elementor Pro Theme Builder locations (header/footer/single/archive);
  *   the actual swap of header/footer happens in inc/layouts.php.
- * - Keeps Elementor's Global Kit (colors + fonts) in sync with theme.json, so a
- *   page built in Elementor looks exactly like one built with blocks.
+ * - Applies theme colours and fonts only after an Elementor demo import.
  *
  * @package WPEssential
  */
@@ -172,26 +171,6 @@ function wpessential_sync_elementor_kit() {
 
 	return true;
 }
-
-/**
- * Re-sync whenever the palette/fonts change (theme update, style variation,
- * Site Editor → Styles) — compared by hash so it runs only when needed.
- */
-add_action(
-	'admin_init',
-	static function () {
-		if ( wpessential_plugin_owns_elementor_sync() || ! current_user_can( 'edit_theme_options' ) ) {
-			return;
-		}
-		$hash = md5( wp_json_encode( wpessential_active_palette() ) . WPESSENTIAL_VERSION );
-		if ( get_option( 'wpessential_kit_hash' ) === $hash ) {
-			return;
-		}
-		if ( wpessential_sync_elementor_kit() ) {
-			update_option( 'wpessential_kit_hash', $hash, false );
-		}
-	}
-);
 
 // Core plugin fires this after importing an Elementor demo.
 add_action(

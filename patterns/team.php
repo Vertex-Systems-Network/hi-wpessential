@@ -16,7 +16,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'People behind Hi WPEssential', 'hi-wpessential' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Meet our team', 'hi-wpessential' ); ?></h2>
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
@@ -28,7 +28,7 @@
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Ayesha Malik</h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Ayesha Malik', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -40,7 +40,7 @@
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Bilal Khan</h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Bilal Khan', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -52,7 +52,7 @@
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Sara Ahmed</h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Sara Ahmed', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -64,7 +64,7 @@
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Usman Tariq</h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Usman Tariq', 'hi-wpessential' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->

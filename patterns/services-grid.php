@@ -20,7 +20,7 @@ $wpessential_icons    = array(
 	'user'   => '<span class="wpe-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>',
 );
 $wpessential_services = array(
-	array( 'down', __( 'Demo setup', 'hi-wpessential' ), __( 'We import your chosen demo, connect your domain and configure plugins.', 'hi-wpessential' ), __( 'From $149', 'hi-wpessential' ) ),
+	array( 'down', __( 'Website setup', 'hi-wpessential' ), __( 'We connect your domain and set up your first pages.', 'hi-wpessential' ), __( 'From $149', 'hi-wpessential' ) ),
 	array( 'lines', __( 'Brand customization', 'hi-wpessential' ), __( 'Your colors, fonts, logo and copy applied across every template.', 'hi-wpessential' ), __( 'From $399', 'hi-wpessential' ) ),
 	array( 'cart', __( 'WooCommerce launch', 'hi-wpessential' ), __( 'Products, payments, shipping zones and emails configured and tested.', 'hi-wpessential' ), __( 'From $699', 'hi-wpessential' ) ),
 	array( 'bolt', __( 'Speed optimization', 'hi-wpessential' ), __( 'Caching, image compression and Core Web Vitals tuning.', 'hi-wpessential' ), __( 'From $199', 'hi-wpessential' ) ),
@@ -58,7 +58,7 @@ foreach ( $wpessential_services as $wpessential_service ) :
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"wpe-bx-service__foot"} -->
-<p class="wpe-bx-service__foot"><span><?php echo esc_html( $wpessential_service[3] ); ?></span> <a href="/contact/"><?php esc_html_e( 'Learn more →', 'hi-wpessential' ); ?></a></p>
+<p class="wpe-bx-service__foot"><span><?php echo esc_html( $wpessential_service[3] ); ?></span></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --><?php endforeach; ?></div>
 <!-- /wp:group --></section>
