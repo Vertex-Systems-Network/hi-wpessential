@@ -7,7 +7,7 @@ let failed=false;
 try {
 const page=await browser.newPage();
 page.setDefaultTimeout(45000);
-page.on('pageerror',err=>console.log('JS',err.message.slice(0,160)));
+page.on('pageerror',err=>console.log('JS',err.stack?.slice(0,310)));
 for(const width of [1440,390]){
  await page.setViewport({width,height:900});
  for(const [name,path] of Object.entries(site.routes)){
@@ -38,8 +38,11 @@ try {
  await page.goto(site.routes.checkout,{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.body.innerText.includes('Direct bank transfer'));
  await page.waitForNetworkIdle({idleTime:800,timeout:10000}).catch(()=>{});
- await page.click('.wc-block-components-checkout-place-order-button');
- await page.waitForFunction(()=>location.pathname.includes('order-received')&&document.body.innerText.includes('Studio Notebook'),{timeout:45000});
+ await Promise.all([
+  page.waitForNavigation({waitUntil:'domcontentloaded',timeout:75000}),
+  page.click('.wc-block-components-checkout-place-order-button')
+ ]);
+ await page.waitForFunction(()=>document.body?.innerText.includes('Order received')&&document.body?.innerText.includes('Studio Notebook'),{timeout:30000});
  console.log('Offline order confirmed',await page.evaluate(()=>document.querySelector('main')?.innerText.slice(0,150)));
  if(await page.evaluate(()=>document.body.innerText.includes('[wpessential_order_received]')))failed=true;
 } catch(e){
@@ -48,7 +51,12 @@ try {
 }
 await page.screenshot({path:'review/order.png',fullPage:true});
 try {
- await page.goto('http://127.0.0.1:9400/wp-admin/post.php?post='+site.editor+'&action=elementor',{waitUntil:'domcontentloaded'});
+ const editorURL='http://127.0.0.1:9400/wp-admin/post.php?post='+site.editor+'&action=elementor';
+ await page.goto(editorURL,{waitUntil:'domcontentloaded'});
+ if(!page.url().includes('action=elementor')){
+  console.log('First activation redirect',new URL(page.url()).pathname);
+  await page.goto(editorURL,{waitUntil:'domcontentloaded'});
+ }
  await page.waitForFunction(()=>document.querySelector('#elementor-preview-iframe')?.contentDocument?.body?.innerText.includes('Studio portfolio'),{timeout:60000});
  console.log('Elementor editor loaded the test heading');
 } catch(e){console.log('Editor failure',e.message,await page.evaluate(()=>document.body.innerText.slice(0,250)));failed=true;}

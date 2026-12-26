@@ -12,7 +12,8 @@ done
 node --input-type=module <<'JS'
 import fs from 'node:fs';
 const steps = JSON.parse(fs.readFileSync('../tools/playground.json')).steps;
-for(const name of ['theme-check','woocommerce','elementor']){
+const theme = steps.pop();
+for(const name of ['theme-check','elementor','woocommerce']){
   if(name==='woocommerce'){
     steps.push({step:'runPHP',code:`<?php
 require '/wordpress/wp-load.php';
@@ -28,6 +29,7 @@ if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) { throw new Exception
   }
   steps.push({step:'activatePlugin',pluginPath:name+'/'+name+'.php'});
 }
+steps.push(theme);
 steps.push({step:'runPHP',code:fs.readFileSync('fixtures.php','utf8')});
 fs.writeFileSync('blueprint.json',JSON.stringify({steps}));
 JS
@@ -42,7 +44,7 @@ pid=$!
 trap 'kill "$pid" 2>/dev/null || true; tail -c 3500 server.log' EXIT
 for i in {1..120}; do
   kill -0 "$pid" || exit 1
-  if grep -q 'Ready!' server.log; then break; fi
+  if test -e server.log && grep -q 'Ready!' server.log; then break; fi
   sleep 2
 done
 if test -f review/activation.txt; then head -c 1600 review/activation.txt; fi
