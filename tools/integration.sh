@@ -32,6 +32,6 @@ for i in {1..120}; do
   if grep -q 'Ready!' server.log; then break; fi
   sleep 2
 done
-head -c 3500 review/theme-check.txt
+head -c 5500 review/theme-check.txt
 node review.mjs
 grep -q '^PASS' review/theme-check.txt

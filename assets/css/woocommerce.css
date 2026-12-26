@@ -252,6 +252,9 @@
 /* ---------------------------------------------------------------------
  * My account
  * ------------------------------------------------------------------ */
+/* WooCommerce clearfix pseudo-elements otherwise occupy the first and last grid cells. */
+.woocommerce-account.logged-in .woocommerce:has(> .woocommerce-MyAccount-navigation)::before,
+.woocommerce-account.logged-in .woocommerce:has(> .woocommerce-MyAccount-navigation)::after { content: none; }
 .woocommerce-account .woocommerce { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; }
 .woocommerce-account .woocommerce > .woocommerce-notices-wrapper { grid-column: 1 / -1; }
 .woocommerce-account:not(.logged-in) .woocommerce { display: block; }

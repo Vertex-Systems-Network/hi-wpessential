@@ -14,13 +14,19 @@ for(const width of [1440,390]){
   try {
    const response=await page.goto(new URL(path,'http://127.0.0.1:9400').href,{waitUntil:'domcontentloaded'});
    await page.waitForNetworkIdle({idleTime:600,timeout:12000}).catch(()=>{});
+   const expected={shop:'Studio Notebook',product:'Studio Notebook',cart:'Studio Notebook',checkout:'Direct bank transfer',account:'Dashboard',elementor:'Studio portfolio',home:'Latest posts'};
+   const ready=await page.waitForFunction(t=>document.body.innerText.includes(t),{timeout:20000},expected[name]).then(()=>true,()=>false);
+   await page.evaluate(()=>document.fonts.ready);
    const info=await page.evaluate(()=>{
     const text=document.body.innerText;
-    return {overflow:document.documentElement.scrollWidth-innerWidth,main:!!document.querySelector('main'),errors:text.match(/(?:Fatal error|Warning|Deprecated|Notice):.{0,180}/g)?.slice(0,3),text:text.slice(0,180),widget:!!document.querySelector('.elementor-widget-heading'),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length};
+    const nav=document.querySelector('.woocommerce-MyAccount-navigation')?.getBoundingClientRect();
+    const content=document.querySelector('.woocommerce-MyAccount-content')?.getBoundingClientRect();
+    const aligned=!nav||!content||(innerWidth>1024?Math.abs(nav.top-content.top)<5:nav.bottom<=content.top);
+    return {aligned,overflow:document.documentElement.scrollWidth-innerWidth,main:!!document.querySelector('main'),errors:text.match(/(?:Fatal error|Warning|Deprecated|Notice):.{0,180}/g)?.slice(0,3),text:document.querySelector('main')?.innerText.slice(0,240),widget:!!document.querySelector('.elementor-widget-heading'),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length};
    });
-   console.log(width,name,response.status(),JSON.stringify(info));
+   console.log(width,name,ready,response.status(),JSON.stringify(info));
    await page.screenshot({path:'review/'+width+'-'+name+'.png',fullPage:true});
-   if(response.status()!==200||info.overflow>1||!info.main||info.errors||info.broken||name==='elementor'&&!info.widget)failed=true;
+   if(!ready||!info.aligned||response.status()!==200||info.overflow>1||!info.main||info.errors||info.broken||name==='elementor'&&!info.widget)failed=true;
    if(name==='product'&&width===1440){
     await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.click('.single_add_to_cart_button')]);
    }
